@@ -1,0 +1,83 @@
+import React from 'react'
+import { Download, Check, Music, Star } from 'lucide-react'
+
+const AudioCard = React.memo(({ item, isSelected, isFavorite, onSelect, onFavorite, onDownload, onPreview }) => {
+  return (
+    <div 
+      className={`group relative bg-zinc-900 border ${
+        isSelected ? 'border-indigo-500 shadow-md shadow-indigo-500/10' : 'border-zinc-800'
+      } rounded-xl overflow-hidden cursor-pointer transition-all duration-300 hover:scale-[1.02] hover:border-zinc-700`}
+      onClick={() => onPreview(item)}
+    >
+      {/* Visual audio waveforms */}
+      <div className="relative aspect-square w-full bg-zinc-950 flex flex-col items-center justify-center overflow-hidden border-b border-zinc-900">
+        <Music className="h-8 w-8 text-zinc-500 group-hover:text-indigo-400 transition-colors stroke-[1.5]" />
+        
+        {/* Mock Waveform Bars */}
+        <div className="flex items-end gap-[3px] h-6 mt-3">
+          <div className="w-[3px] bg-zinc-800 rounded-full h-2 group-hover:bg-indigo-500/50 transition-all duration-300"></div>
+          <div className="w-[3px] bg-zinc-850 rounded-full h-4 group-hover:bg-indigo-500/70 group-hover:animate-pulse transition-all duration-300"></div>
+          <div className="w-[3px] bg-zinc-750 rounded-full h-5 group-hover:bg-indigo-500/90 group-hover:animate-pulse transition-all duration-300"></div>
+          <div className="w-[3px] bg-zinc-800 rounded-full h-3 group-hover:bg-indigo-500/60 transition-all duration-300"></div>
+          <div className="w-[3px] bg-zinc-850 rounded-full h-1 group-hover:bg-indigo-500/40 transition-all duration-300"></div>
+        </div>
+
+        {/* Checkbox (Left) */}
+        <div 
+          className={`absolute top-2 left-2 z-10 h-5 w-5 rounded-md flex items-center justify-center border transition-all ${
+            isSelected 
+              ? 'bg-indigo-600 border-indigo-500 text-white scale-100 shadow' 
+              : 'bg-zinc-900/80 backdrop-blur border-zinc-700 text-transparent opacity-0 group-hover:opacity-100 scale-90 hover:scale-100'
+          }`}
+          onClick={(e) => { e.stopPropagation(); onSelect(item.id); }}
+        >
+          <Check className="h-3 w-3 stroke-[3]" />
+        </div>
+
+        {/* Favorite Star Button (Right) */}
+        <div 
+          className={`absolute top-2 right-2 z-10 h-5 w-5 rounded-md flex items-center justify-center border transition-all ${
+            isFavorite 
+              ? 'bg-amber-500/20 border-amber-500 text-amber-400 scale-100 shadow' 
+              : 'bg-zinc-900/80 backdrop-blur border-zinc-700 text-zinc-500 hover:text-amber-400 opacity-0 group-hover:opacity-100 scale-90 hover:scale-100'
+          }`}
+          onClick={(e) => { e.stopPropagation(); onFavorite(item.id); }}
+          title="Toggle Favorite"
+        >
+          <Star className={`h-3 w-3 ${isFavorite ? 'fill-amber-400' : ''}`} />
+        </div>
+
+        {/* Hover overlay with download */}
+        <div className="absolute inset-0 bg-gradient-to-t from-zinc-950/80 via-transparent to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex flex-col justify-end p-2 items-end">
+          <button 
+            onClick={(e) => { e.stopPropagation(); onDownload(item); }}
+            className="p-1.5 bg-indigo-600 hover:bg-indigo-500 text-white rounded-lg transition-colors shadow-lg"
+            title="Download audio"
+          >
+            <Download className="h-3 w-3" />
+          </button>
+        </div>
+      </div>
+
+      {/* Info bar */}
+      <div className="p-2 flex items-center justify-between gap-1 bg-zinc-900">
+        <span className="text-[10px] font-medium text-zinc-300 truncate w-3/4">
+          {item.filename}
+        </span>
+        <span className="text-[9px] uppercase px-1.5 py-0.5 rounded bg-zinc-800 text-zinc-400 font-bold border border-zinc-700">
+          {item.extension}
+        </span>
+      </div>
+    </div>
+  )
+}, (prev, next) => {
+  return (
+    prev.isSelected === next.isSelected &&
+    prev.isFavorite === next.isFavorite &&
+    prev.item.id === next.item.id &&
+    prev.item.url === next.item.url
+  )
+})
+
+AudioCard.displayName = 'AudioCard'
+export default AudioCard
