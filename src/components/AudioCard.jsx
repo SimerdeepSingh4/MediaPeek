@@ -59,14 +59,26 @@ const AudioCard = React.memo(({ item, isSelected, isFavorite, onSelect, onFavori
         </div>
       </div>
 
-      {/* Info bar */}
       <div className="p-2 flex items-center justify-between gap-1 bg-zinc-900">
-        <span className="text-[10px] font-medium text-zinc-300 truncate w-3/4">
+        <span 
+          className="text-[10px] font-medium text-zinc-300"
+          style={{
+            display: 'block',
+            overflow: 'hidden',
+            textOverflow: 'ellipsis',
+            whiteSpace: 'nowrap',
+            minWidth: 0,
+            flex: 1
+          }}
+          title={item.filename}
+        >
           {item.filename}
         </span>
-        <span className="text-[9px] uppercase px-1.5 py-0.5 rounded bg-zinc-800 text-zinc-400 font-bold border border-zinc-700">
-          {item.extension}
-        </span>
+        {item.extension && (
+          <span className="text-[9px] uppercase px-1.5 py-0.5 rounded bg-zinc-800 text-zinc-400 font-bold border border-zinc-700 flex-shrink-0">
+            {item.extension}
+          </span>
+        )}
       </div>
     </div>
   )

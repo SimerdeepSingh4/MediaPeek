@@ -65,7 +65,7 @@ export default function PreviewModal({ item, onClose, onDownload, onPrev, onNext
         {/* Header */}
         <div className="flex items-center justify-between p-3 border-b border-zinc-800 bg-zinc-900">
           <div className="flex flex-col min-w-0">
-            <h3 className="text-xs font-bold text-zinc-100 truncate pr-4">{item.filename}</h3>
+            <h3 className="text-xs font-bold text-zinc-100 truncate pr-4" title={item.filename}>{item.filename}</h3>
             {item.type === 'image' && item.width && item.height && (
               <span className="text-[10px] text-zinc-400 font-mono">{item.width} × {item.height} pixels</span>
             )}
